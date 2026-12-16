@@ -1,4 +1,3 @@
--- Одна строка checkout соответствует одному начатому оформлению.
 -- LEFT JOIN сохраняет тех, кто закрыл форму до создания заказа.
 SELECT c.device, COUNT(*) AS started, SUM(c.submitted) AS submitted,
        COUNT(o.paid_at) AS paid,

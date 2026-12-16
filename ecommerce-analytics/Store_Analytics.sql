@@ -1,5 +1,4 @@
 PRAGMA foreign_keys = ON;
--- Учебный пример для SQLite. Все данные условные.
 CREATE TABLE checkout (
     session_id INTEGER PRIMARY KEY,
     device TEXT NOT NULL,

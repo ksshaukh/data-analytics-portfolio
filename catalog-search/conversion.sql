@@ -1,4 +1,4 @@
--- После группировки в каждой строке одна поисковая сессия.
+-- Несколько переходов в одной сессии дают один успех.
 WITH per_session AS (
     SELECT s.session_id, MAX(c.click_id IS NOT NULL) AS clicked
     FROM searches AS s

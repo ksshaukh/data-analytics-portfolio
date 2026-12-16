@@ -34,15 +34,16 @@ def write_excel(data, summary, path):
             sheet.freeze_panes(1, 0)
             sheet.set_row(0, 24)
         details.write_row(0, 0, ["ID заявки", "Канал", "Платежи"], header)
-        for row, values in enumerate(data.itertuples(index=False), 1):
-            details.write_row(row, 0, values[:3])
+        columns = data[["lead_id", "channel", "payments"]]
+        for row, values in enumerate(columns.itertuples(index=False), 1):
+            details.write_row(row, 0, values)
 
         report.write_row(0, 0, ["Канал", "Заявки", "С оплатой", "Платежи", "Конверсия"], header)
         channels = f"'Заявки'!B2:B{len(data) + 1}"
         payments = f"'Заявки'!C2:C{len(data) + 1}"
         # Сохраняем также результаты pandas для просмотра без пересчёта Excel.
-        for i, row in enumerate(summary.reset_index().itertuples(index=False), 2):
-            report.write(f"A{i}", row.channel)
+        for i, row in enumerate(summary.itertuples(), 2):
+            report.write(f"A{i}", row.Index)
             report.write_formula(f"B{i}", f"=COUNTIF({channels},A{i})", None, row.leads)
             report.write_formula(f"C{i}", f'=COUNTIFS({channels},A{i},{payments},">0")', None, row.paid)
             report.write_formula(f"D{i}", f"=SUMIF({channels},A{i},{payments})", None, row.payments)
