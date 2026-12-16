@@ -2,4 +2,5 @@
 __pycache__/
 .DS_Store
 ~$*.xlsx
-report.xlsx
+lead-reporting/report.xlsx
+*.pyc
