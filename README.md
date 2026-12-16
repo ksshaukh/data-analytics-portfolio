@@ -11,4 +11,12 @@ Python · SQL · SQLite · pandas · scikit-learn · Excel
 
 ## Запуск
 
-Python 3.12 · `python -m pip install -r requirements.txt` · Команды запуска из корня репозитория указаны в папках проектов.
+Python 3.12 · [Зависимости](requirements.txt)
+
+```bash
+python -m pip install -r requirements.txt
+python telecom-churn/churn.py
+python ecommerce-analytics/report.py
+python lead-reporting/report.py
+python catalog-search/search.py
+```
